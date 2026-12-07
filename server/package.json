@@ -1,0 +1,22 @@
+{
+  "name": "huurbaken-api",
+  "version": "1.0.0",
+  "description": "Huurbaken lead API — receives property owner enquiries.",
+  "private": true,
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "zod": "^4.6.5"
+  }
+}

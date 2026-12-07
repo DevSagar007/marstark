@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Huurbaken brand tokens. Use these utilities (bg-ink, text-brass, font-display …), not raw hex. */
+@theme {
+  --color-ink: #12241d;
+  --color-polder: #1e4636;
+  --color-polder-soft: #2c5c49;
+  --color-brass: #c9a15b;
+  --color-brass-deep: #9a7433;
+  --color-linen: #f5f1ea;
+  --color-sand: #ebe4d7;
+  --color-stone: #5b6a62;
+  --color-line: #ddd4c4;
+  --color-alert: #b3402e;
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+
+  --container-site: 76rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-linen font-sans text-ink antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: auto; /* long Dutch compounds (e.g. "langetermijneigenaar") */
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection { @apply bg-brass/40; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-deep);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+}
+
+@utility eyebrow {
+  @apply text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-brass-deep;
+}

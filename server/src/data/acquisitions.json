@@ -1,0 +1,8 @@
+[
+  { "id": "acq-0412", "city": "Utrecht", "region": "NL", "propertyType": "apartment-building", "units": 8, "tenancyStatus": "fully-let", "daysToClose": 41, "closedAt": "2026-11-18", "image": "utrecht" },
+  { "id": "acq-0409", "city": "Düsseldorf", "region": "DE", "propertyType": "mixed-use", "units": 6, "tenancyStatus": "partly-let", "daysToClose": 38, "closedAt": "2026-11-03", "image": "dusseldorf" },
+  { "id": "acq-0403", "city": "Haarlem", "region": "NL", "propertyType": "single-family", "units": 1, "tenancyStatus": "fully-let", "daysToClose": 24, "closedAt": "2026-10-21", "image": "haarlem" },
+  { "id": "acq-0398", "city": "Köln", "region": "DE", "propertyType": "portfolio", "units": 23, "tenancyStatus": "fully-let", "daysToClose": 62, "closedAt": "2026-10-02", "image": "koln" },
+  { "id": "acq-0391", "city": "Rotterdam", "region": "NL", "propertyType": "apartment", "units": 2, "tenancyStatus": "fully-let", "daysToClose": 27, "closedAt": "2026-09-19", "image": "rotterdam" },
+  { "id": "acq-0386", "city": "Nijmegen", "region": "NL", "propertyType": "apartment-building", "units": 12, "tenancyStatus": "partly-let", "daysToClose": 47, "closedAt": "2026-09-04", "image": "nijmegen" }
+]
