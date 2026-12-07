@@ -15,6 +15,9 @@ import { TrustBar } from "@/components/sections/trust-bar";
 import { WhyUs } from "@/components/sections/why-us";
 import { SectionHeading } from "@/components/ui/section-heading";
 
+// Recent purchases come from the API at runtime; refresh the static page every minute.
+export const revalidate = 60;
+
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = (await params).locale as Locale;
   const { meta } = getDictionary(locale);

@@ -25,13 +25,16 @@ function loadConfig(env = process.env) {
 
   const adminApiKey = (env.ADMIN_API_KEY || "").trim();
   const isProduction = env.NODE_ENV === "production";
-  if (isProduction && adminApiKey.length < 24) {
-    problems.push("ADMIN_API_KEY must be at least 24 characters in production");
+  // A weak or missing key must not take the public lead form down with it:
+  // the admin endpoints stay locked instead (require-api-key rejects every request).
+  const adminKeyUsable = !isProduction || adminApiKey.length >= 24;
+  if (!adminKeyUsable) {
+    console.warn("ADMIN_API_KEY is missing or shorter than 24 characters; admin endpoints are disabled.");
   }
 
   if (problems.length > 0) fail(problems);
 
-  return Object.freeze({ port, clientOrigins, adminApiKey, isProduction });
+  return Object.freeze({ port, clientOrigins, adminApiKey: adminKeyUsable ? adminApiKey : "", isProduction });
 }
 
 module.exports = loadConfig();
