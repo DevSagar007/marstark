@@ -68,3 +68,13 @@
 @utility eyebrow {
   @apply text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-brass-deep;
 }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@utility toast-in {
+  animation: toast-in 220ms ease-out;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}

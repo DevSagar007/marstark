@@ -378,6 +378,7 @@ const en = {
       consent: "Please agree so we can contact you",
       generic: "Something went wrong while sending. Please try again or call us.",
       rateLimited: "Too many attempts. Please wait a few minutes or call us.",
+      invalid: "Some details are missing or incorrect. Please check the highlighted fields.",
     },
     success: {
       title: "Thank you, we have received your request",
@@ -386,6 +387,9 @@ const en = {
       duplicate: "We already received a request from you today. We will use the same reference.",
       again: "Submit another property",
     },
+  },
+  toast: {
+    close: "Close notification",
   },
   footer: {
     tagline: "Direct buyer of rented homes and buildings in the Netherlands and Germany.",

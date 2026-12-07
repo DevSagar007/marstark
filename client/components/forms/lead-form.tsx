@@ -18,6 +18,7 @@ import {
   type FieldErrors,
 } from "@/schemas/lead";
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
 
 type Copy = Dictionary["leadForm"];
 const STEP_ONE_FIELDS = Object.keys(propertyStepSchema.shape);
@@ -74,7 +75,11 @@ export function LeadForm({ locale, copy, idPrefix = "lead" }: { locale: Locale; 
 
   function handleResult(result: LeadFormState) {
     setState(result);
-    if (result.status === "success") setDone({ reference: result.reference, duplicate: result.duplicate });
+    if (result.status === "success") {
+      setDone({ reference: result.reference, duplicate: result.duplicate });
+      toast({ variant: "success", title: copy.success.title, description: `${copy.success.reference}: ${result.reference}` });
+    }
+    if (result.status === "error") toast({ variant: "error", title: copy.errors[result.error] });
     // Server-side validation errors: show them and jump back to the step that holds the first one.
     if (result.status === "error" && result.fieldErrors) {
       setErrors(result.fieldErrors);
@@ -282,12 +287,6 @@ export function LeadForm({ locale, copy, idPrefix = "lead" }: { locale: Locale; 
               </p>
             )}
           </div>
-
-          {state.status === "error" && state.error !== "invalid" && (
-            <p role="alert" className="rounded-lg bg-alert/8 px-4 py-3 text-sm text-alert sm:col-span-2">
-              {copy.errors[state.error]}
-            </p>
-          )}
 
           <div className="flex flex-col-reverse gap-3 pt-2 sm:col-span-2 sm:flex-row">
             <Button type="button" variant="outline" size="lg" onClick={() => setStep(1)} className="sm:w-auto">

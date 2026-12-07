@@ -376,6 +376,7 @@ const nl: Dictionary = {
       consent: "Geef akkoord zodat we contact kunnen opnemen",
       generic: "Er ging iets mis bij het versturen. Probeer het opnieuw of bel ons.",
       rateLimited: "Te veel pogingen. Wacht een paar minuten of bel ons.",
+      invalid: "Er ontbreken gegevens of ze kloppen niet. Controleer de gemarkeerde velden.",
     },
     success: {
       title: "Bedankt, wij hebben uw aanvraag ontvangen",
@@ -384,6 +385,9 @@ const nl: Dictionary = {
       duplicate: "We hebben vandaag al een aanvraag van u ontvangen. We gebruiken dezelfde referentie.",
       again: "Nog een pand aanmelden",
     },
+  },
+  toast: {
+    close: "Melding sluiten",
   },
   footer: {
     tagline: "Directe koper van verhuurde woningen en panden in Nederland en Duitsland.",
