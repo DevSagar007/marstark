@@ -84,7 +84,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: Dictionary["n
         </div>
 
         <div className="flex items-center gap-3 lg:hidden">
-          <LanguageSwitcher current={locale} label={nav.language} />
+          <LanguageSwitcher current={locale} label={nav.language} compact />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}

@@ -315,6 +315,10 @@ const nl: Dictionary = {
         text: "U kunt uw gegevens inzien, laten corrigeren of laten verwijderen door ons te mailen. U kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.",
       },
     ],
+    cookies: {
+      title: "Cookies",
+      text: "Wij plaatsen één noodzakelijke cookie, NEXT_LOCALE, om de taal te onthouden die u kiest. Deze blijft één jaar bewaard. Dat u de cookiemelding heeft gesloten, wordt opgeslagen in de lokale opslag van uw browser. Wij gebruiken geen analyse-, tracking- of advertentiecookies.",
+    },
     note: "Dit is een demonstratiewebsite. Huurbaken is een fictief bedrijf en alle gegevens op deze site zijn testgegevens.",
   },
   leadForm: {
@@ -388,7 +392,13 @@ const nl: Dictionary = {
     contact: "Contact",
     privacy: "Privacy",
     rights: "Alle rechten voorbehouden.",
-    demo: "Demowebsite — Huurbaken is een fictief bedrijf. Alle inhoud en gegevens zijn testgegevens.",
+    social: "Huurbaken op {network}",
+  },
+  cookieNotice: {
+    title: "Wij gebruiken cookies",
+    text: "Deze site gebruikt alleen één noodzakelijke cookie om uw taalkeuze te onthouden. Wij gebruiken geen tracking- of advertentiecookies.",
+    accept: "Begrepen",
+    policy: "Privacyverklaring",
   },
   notFound: {
     title: "Pagina niet gevonden",

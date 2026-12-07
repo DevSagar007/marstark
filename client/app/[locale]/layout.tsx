@@ -6,6 +6,7 @@ import { isLocale, locales } from "@/lib/i18n";
 import { company, SITE_URL } from "@/lib/site";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { CookieNotice } from "@/components/layout/cookie-notice";
 import "../globals.css";
 
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap", weight: ["400", "500", "600"] });
@@ -59,6 +60,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <SiteHeader locale={locale} nav={dict.nav} />
         <main id="main">{children}</main>
         <SiteFooter locale={locale} dict={dict} />
+        <CookieNotice locale={locale} copy={dict.cookieNotice} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
       </body>
     </html>

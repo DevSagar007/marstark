@@ -12,4 +12,11 @@ export const company = {
     { city: "Düsseldorf", street: "Kaistraße 18", postcode: "40221", country: { nl: "Duitsland", en: "Germany" } },
   ],
   registry: "HRB 000000 (Amtsgericht Düsseldorf)",
+  // Placeholder profiles for the fictional company.
+  socials: [
+    { network: "LinkedIn", url: "https://www.linkedin.com/company/huurbaken" },
+    { network: "Instagram", url: "https://www.instagram.com/huurbaken" },
+    { network: "Facebook", url: "https://www.facebook.com/huurbaken" },
+    { network: "X", url: "https://x.com/huurbaken" },
+  ],
 } as const;

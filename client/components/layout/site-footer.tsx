@@ -3,7 +3,7 @@ import type { Dictionary } from "@/dictionaries";
 import { href, type Locale } from "@/lib/i18n";
 import { company } from "@/lib/site";
 import { Logo } from "@/components/ui/logo";
-import { LanguageSwitcher } from "./language-switcher";
+import { SocialLinks } from "./social-links";
 import { navItems } from "./nav-items";
 
 export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -64,9 +64,8 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
               {footer.privacy}
             </Link>
           </p>
-          <LanguageSwitcher current={locale} label={nav.language} tone="light" />
+          <SocialLinks label={footer.social} />
         </div>
-        <p className="container-site pb-6 text-xs text-linen/40">{footer.demo}</p>
       </div>
     </footer>
   );

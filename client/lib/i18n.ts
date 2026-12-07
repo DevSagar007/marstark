@@ -11,3 +11,6 @@ export function isLocale(value: string): value is Locale {
 export function href(locale: Locale, path = "/") {
   return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
+
+/** Each language is shown in its own language in the switcher (endonyms), so these are not translated. */
+export const localeNames: Record<Locale, string> = { nl: "Nederlands", en: "English" };

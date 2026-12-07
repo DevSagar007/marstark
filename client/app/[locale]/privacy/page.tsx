@@ -25,6 +25,10 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
             <p className="mt-3 leading-relaxed text-stone">{section.text}</p>
           </section>
         ))}
+        <section id="cookies" className="scroll-mt-24">
+          <h2 className="text-2xl">{page.cookies.title}</h2>
+          <p className="mt-3 leading-relaxed text-stone">{page.cookies.text}</p>
+        </section>
       </div>
       <p className="mt-12 border-t border-line pt-6 text-sm text-stone">
         {company.legalName} · {company.registry} · {company.email}

@@ -317,6 +317,10 @@ const en = {
         text: "You can ask to see, correct or delete your data by emailing us. You can also file a complaint with your national data protection authority.",
       },
     ],
+    cookies: {
+      title: "Cookies",
+      text: "We set one essential cookie, NEXT_LOCALE, to remember the language you chose. It stays for one year. Your choice to close the cookie notice is saved in your browser's local storage. We use no analytics, tracking or advertising cookies.",
+    },
     note: "This is a demonstration website. Huurbaken is a fictional company and all data on this site is test data.",
   },
   leadForm: {
@@ -390,7 +394,13 @@ const en = {
     contact: "Contact",
     privacy: "Privacy",
     rights: "All rights reserved.",
-    demo: "Demo website — Huurbaken is a fictional company. All content and data are test data.",
+    social: "Huurbaken on {network}",
+  },
+  cookieNotice: {
+    title: "We use cookies",
+    text: "This site only uses one essential cookie to remember your language. We do not use tracking or advertising cookies.",
+    accept: "Got it",
+    policy: "Privacy statement",
   },
   notFound: {
     title: "Page not found",
