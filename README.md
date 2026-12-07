@@ -6,7 +6,8 @@ buildings directly from their owners in the Netherlands and Germany.
 The site has one main goal: **a property owner leaves their details so
 Huurbaken can contact them.** Every page leads to the two-step offer form.
 
-- Live site: `<add your HTTPS link here>`
+- Live site: https://huurbaken-azure.vercel.app
+- Repository: https://github.com/DevSagar007/marstark
 - Languages: Dutch (`/nl`, default) and English (`/en`), with a language switch
   in the header and footer
 - All content and data are **test data**. Huurbaken is not a real company.
@@ -162,13 +163,19 @@ cd client && npm run lint && npm run typecheck && npm run build
 
 ## Deploy (Vercel)
 
-1. Push this repository to GitHub.
-2. **API:** in Vercel, import the repository, set *Root Directory* to `server`.
-   Add the environment variables `ADMIN_API_KEY` (long random string) and
-   `CLIENT_ORIGIN` (the website URL). Deploy.
-3. **Website:** import the same repository again, set *Root Directory* to
-   `client`. Add `API_URL` (the API URL from step 2) and
-   `NEXT_PUBLIC_SITE_URL` (the website URL). Deploy.
+The repository deploys as **one Vercel project** with two services, defined in
+the root `vercel.json`:
 
-Both get HTTPS automatically. Because the API stores enquiries in memory, they
-reset when the serverless function restarts; that is fine for test data.
+- `web`: the Next.js site in `client/`, public on every route.
+- `api`: the Express API in `server/`, internal only. A service binding
+  injects its URL into `web` as `API_URL`, so the browser never reaches it.
+
+Steps:
+
+1. Import the repository in Vercel (root directory: repository root).
+2. Optional: add `ADMIN_API_KEY` (at least 24 characters) to enable the
+   admin lead routes; without it they stay locked.
+3. Deploy. Every push to `main` redeploys automatically.
+
+Because the API stores enquiries in memory, they reset when the serverless
+function restarts; that is fine for test data.
