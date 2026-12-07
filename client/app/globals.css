@@ -16,7 +16,7 @@
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
 
-  --container-site: 76rem;
+  --container-site: 1200px;
 }
 
 @layer base {
@@ -55,12 +55,14 @@
   }
 }
 
+/* Content area is a fixed 1200px on wide screens; the gutter sits outside it. */
 @utility container-site {
+  --gutter: 1.25rem;
   margin-inline: auto;
   width: 100%;
-  max-width: var(--container-site);
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) { padding-inline: 2rem; }
+  max-width: calc(var(--container-site) + var(--gutter) * 2);
+  padding-inline: var(--gutter);
+  @media (width >= 48rem) { --gutter: 2rem; }
 }
 
 @utility eyebrow {
